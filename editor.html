@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio editor</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <script defer src="data/portfolio.js"></script>
+  <script defer src="assets/editor.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap editor-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Portfolio editor</span></a>
+      <a class="quiet-link" href="index.html">← View portfolio</a>
+    </div>
+  </header>
+  <main class="wrap editor-main">
+    <div class="editor-intro">
+      <div><div class="section-kicker">LOCAL EDITOR</div><h1>Edit your portfolio</h1>
+      <p>Update your content here, then download the updated file and replace <strong>data/portfolio.js</strong>.</p></div>
+      <div class="editor-actions">
+        <button class="filter-button" id="save-draft" type="button">Save draft locally</button>
+        <button class="primary-button" id="download" type="button">Download content file ↓</button>
+      </div>
+    </div>
+    <p id="editor-status" role="status" class="editor-status">Editing the content file loaded with this page.</p>
+    <div class="draft-banner" id="draft-banner" hidden>
+      <span>A saved draft is available in this browser.</span>
+      <button class="filter-button" id="restore-draft" type="button">Restore draft</button>
+      <button class="filter-button" id="forget-draft" type="button">Discard saved draft</button>
+    </div>
+    <div class="editor-layout">
+      <nav id="editor-nav" aria-label="Content sections"></nav>
+      <div id="editor-fields"></div>
+    </div>
+  </main>
+  <noscript><p class="wrap">Please enable JavaScript to use the editor.</p></noscript>
+</body>
+</html>

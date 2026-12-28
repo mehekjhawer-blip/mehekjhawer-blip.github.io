@@ -1,0 +1,48 @@
+.editor-header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.editor-main { padding-block: 32px 60px; }
+.editor-intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.editor-intro h1 { font: 400 clamp(38px, 5vw, 65px)/1.1 var(--serif); letter-spacing: -.06em; color: var(--green); margin: 4px 0 8px; }
+.editor-intro p { max-width: 660px; color: var(--muted); }
+.editor-actions, .draft-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.editor-actions button, .draft-banner button { cursor: pointer; }
+.editor-status { margin: 14px 0; font-size: 14px; color: var(--muted); }
+.draft-banner { background: var(--pale); padding: 12px 16px; margin-bottom: 16px; }
+.draft-banner[hidden] { display: none; }
+.editor-layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); align-items: start; gap: 24px; }
+#editor-nav { display: grid; gap: 5px; position: sticky; top: 92px; }
+#editor-nav button {
+  text-align: left; border: 1px solid transparent; background: transparent;
+  color: var(--green); cursor: pointer; border-radius: 3px; padding: 10px 12px; font-size: 15px;
+}
+#editor-nav button.active { border-color: var(--line); background: var(--pale); font-weight: 600; }
+#editor-nav button:hover { background: var(--pale); }
+#editor-fields { border: 1px solid var(--line); border-radius: 3px; background: var(--card); padding: clamp(16px, 2.5vw, 32px); }
+#editor-fields h2 { font: 400 32px/1.15 var(--serif); color: var(--green); letter-spacing: -.04em; margin-bottom: 18px; }
+.field { display: grid; gap: 5px; margin: 0 0 15px; }
+.field label, .field-label { font-size: 14px; font-weight: 600; color: var(--green); }
+.field input, .field textarea, .field select {
+  width: 100%; border: 1px solid #aebbad; border-radius: 3px; padding: 9px 11px;
+  color: var(--ink); background: #fffef9; font: 15px/1.4 var(--sans);
+}
+.field textarea { min-height: 78px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--copper); outline-offset: 1px; }
+.editor-list { margin: 20px 0 8px; }
+.editor-list > .field-label { display: block; margin-bottom: 9px; }
+.edit-item { border: 1px solid var(--line); border-radius: 3px; margin-bottom: 9px; background: var(--paper); }
+.edit-item summary { cursor: pointer; padding: 11px 13px; font-weight: 600; color: var(--green); }
+.edit-item-body { padding: 4px 14px 14px; }
+.edit-item .edit-item { background: var(--card); }
+.edit-add, .edit-remove {
+  border: 1px solid var(--line); border-radius: 3px; background: var(--card);
+  color: var(--green); padding: 7px 11px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.edit-add:hover, .edit-remove:hover { background: var(--pale); }
+.edit-remove { color: var(--copper); margin-top: 8px; }
+.editor-hint { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.check-field { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; font-size: 15px; }
+@media (max-width: 750px) {
+  .editor-layout { grid-template-columns: 1fr; gap: 12px; }
+  #editor-nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  #editor-nav button { border-color: var(--line); padding: 6px 9px; font-size: 13px; }
+  .editor-header { min-height: 64px; }
+}
